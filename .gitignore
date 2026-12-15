@@ -1,0 +1,28 @@
+# Stan lokalny i materiały robocze
+/.codex*/
+/.agents/
+/__pycache__/
+**/__pycache__/
+*.py[cod]
+*.log
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.cer
+*.dpapi
+
+# Zależności i artefakty dystrybucyjne
+/runtime/
+/wydanie-*/
+/penbridge-build-*/
+*.exe
+*.zip
+/SHA256SUMS.txt
+
+# Prywatne makiety i materiały referencyjne
+/PenBridge-makiety.html
+/penbridge-icon-reference.png
+/PenBridge-*-audyt.pdf
+/release-notes-*.md

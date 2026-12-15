@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="pl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="/penbridge.png">
+<link rel="apple-touch-icon" href="/penbridge.png">
+<title>PenBridge</title>
+<style>
+[hidden]{display:none!important}
+:root {
+  --graphite:#17181c;
+  --champagne:#f3dfc1;
+  --violet:#c9a6ff;
+  --indigo:#51089f;
+  --cyan:#368f8b;
+  --brand-gradient:linear-gradient(180deg,#7e4db1 0%,var(--violet) 31%,var(--violet) 69%,#7e4db1 100%);
+}
+@font-face {
+  font-family: Urbanist;
+  src: url('/urbanist.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+}
+main.pairing-screen {
+  --pairing-graphite:var(--graphite);
+  --pairing-cream:var(--champagne);
+  --pairing-lilac:var(--violet);
+  --pairing-indigo:var(--indigo);
+  --pairing-gradient:var(--brand-gradient);
+  display:grid;
+  grid-template-columns:60px minmax(0,302px) 60px;
+  grid-template-rows:176px clamp(22px,5.86vh,45px) 96px 6px minmax(24px,auto);
+  column-gap:clamp(12px,4.3vw,44px);
+  justify-content:center;
+  justify-items:center;
+  align-content:start;
+  width:100%;
+  min-height:100vh;
+  min-height:100dvh;
+  margin:0;
+  padding:clamp(24px,10.3vh,79px) 16px 24px;
+  box-shadow:inset 0 0 0 1px var(--pairing-cream);
+  background:var(--pairing-graphite);
+  color:var(--pairing-lilac);
+  font-family:Urbanist,system-ui,sans-serif;
+}
+#landing{display:contents}
+#pairing-logo{grid-area:1 / 1 / 2 / -1;width:266px;height:176px;max-width:100%;object-fit:contain}
+#pairing{grid-area:3 / 2;width:100%;max-width:302px}
+#code {
+  appearance:none;
+  width:100%;
+  height:96px;
+  padding:0 10px;
+  border:1px solid var(--pairing-cream);
+  border-radius:8px;
+  background:transparent;
+  color:var(--pairing-lilac);
+  font:400 clamp(44px,9vw,72px)/1 Urbanist,system-ui,sans-serif;
+  text-align:center;
+}
+#code::placeholder{color:var(--pairing-lilac);opacity:.62}
+#code[aria-invalid="true"]{border-color:var(--pairing-lilac)}
+.pairing-screen #status{grid-area:5 / 2;margin:0;color:inherit;text-align:center;line-height:1.2}
+#toggle {
+  grid-area:3 / 3;
+  align-self:center;
+  width:60px;
+  height:60px;
+  padding:0;
+  background:var(--pairing-gradient);
+  color:var(--pairing-graphite);
+  font:400 52px/.8 Urbanist,system-ui,sans-serif;
+  touch-action:manipulation;
+}
+#toggle:active{background:var(--pairing-indigo);color:var(--pairing-cream)}
+#toggle:disabled{opacity:.65}
+@media (max-width:480px) {
+  main.pairing-screen{grid-template-columns:minmax(0,302px);grid-template-rows:144px 20px 96px 10px auto 16px 60px}
+  #pairing-logo{height:144px}
+  #pairing{grid-column:1}
+  .pairing-screen #status{grid-column:1}
+  #toggle{grid-area:7 / 1}
+}
+#code:focus-visible,#toggle:focus-visible{outline:2px solid var(--pairing-lilac);outline-offset:3px}
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#status{min-height:1.5em}
+#menu{position:relative}
+#menu-items{position:absolute;left:0;top:100%;z-index:3;min-width:max-content;padding:6px;display:grid;gap:4px;
+  background:#24252b;border:1px solid var(--violet);border-radius:8px}
+#menu-items button{background:transparent;color:var(--champagne);text-align:left}
+#menu:not([open]) #menu-items{display:none}
+#menu summary{padding:8px;cursor:pointer;list-style:none;color:var(--violet)}
+#menu summary::-webkit-details-marker{display:none}
+html{touch-action:manipulation}
+html.preview{touch-action:none}
+*{box-sizing:border-box}body{margin:0;background:#171420;color:#fbf6ff;font:16px system-ui}
+main{width:min(96vw,115vh,1100px);margin:12px auto}h1{font-size:clamp(20px,4vw,36px);margin:0}
+header{flex-wrap:wrap;display:flex;align-items:center;justify-content:space-between;gap:12px}
+p{margin:6px 0 10px;color:#dacbe9}button{background:#e2c7ff;color:#24153b;border:0;border-radius:10px;padding:10px 15px;font:inherit;font-weight:bold}
+#pad{position:relative;width:100%;aspect-ratio:__ASPECT__;background:#292238;outline:1px solid #9a7eba;border-radius:12px;touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden;background-image:linear-gradient(to right,#ffffff16 1px,transparent 1px),linear-gradient(to bottom,#ffffff16 1px,transparent 1px);background-size:25% 25%}
+html.preview,html.preview body{overflow:hidden;overscroll-behavior:none}
+body{background:var(--graphite);color:var(--champagne)}
+main.drawing-screen{width:100%;height:100vh;height:100dvh;margin:0;padding:18px 16px 24px;
+  display:flex;flex-direction:column;overflow:hidden;font-family:Urbanist,system-ui,sans-serif}
+.drawing-screen > :not(#stage){flex-shrink:0}
+.drawing-screen #stage{flex:1;min-height:0;display:grid;place-items:center;container-type:size}
+#drawing-brand{position:absolute;top:0;right:9px;width:133px;height:81px;object-fit:contain;pointer-events:none}
+#toolbar{position:relative;min-height:46px;padding-right:142px;z-index:2}
+@media (max-width:390px){#drawing-brand{width:105px;height:64px;right:0}#toolbar{padding-right:112px}}
+#view{min-width:100px;height:40px;padding:0 12px;background:var(--brand-gradient);color:var(--graphite);font-weight:400}
+#view:active{background:var(--indigo);color:var(--champagne)}
+.drawing-screen #status{min-height:30px;margin:4px 0 14px;font-size:12px}
+#status.connection-ready::before{content:'';display:inline-block;width:13px;height:13px;margin-right:6px;
+  border-radius:50%;background:var(--cyan);vertical-align:middle}
+#drawing-footer{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;
+  min-height:56px;padding-top:12px}
+.drawing-screen #hint{display:none}
+.drawing-screen #pad{background-color:#24252b;outline-color:#3b3d45}
+@supports (width:1cqh){.drawing-screen #pad{width:min(100cqw,calc(100cqh * __RATIO__))}}
+@supports not (width:1cqh){.drawing-screen #pad{width:min(100%,calc(max(0px,100vh - 180px) * __RATIO__))}}
+.icon-button{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border:0;
+  background:transparent;border-radius:50%;cursor:pointer;color:var(--champagne)}
+.icon-button::before{content:'';width:100%;height:100%;background:var(--brand-gradient);
+  -webkit-mask:var(--icon) center / contain no-repeat;mask:var(--icon) center / contain no-repeat}
+@media (hover:hover){.icon-button:hover::before{background:var(--champagne)}}
+.icon-button:active::before,.icon-button.is-pressed::before{background:var(--indigo)}
+.icon-button:focus-visible,#view:focus-visible,#menu summary:focus-visible{outline:2px solid var(--violet);outline-offset:3px}
+.icon-button:disabled{opacity:.5;cursor:default}
+#undo{--icon:url('/undo.svg')}
+#rotate{--icon:url('/rotate.svg')}
+html.preview #stage{--rotate-size:44px;--rotate-gap:6px}
+html.preview #pad{border-radius:0;outline:none;overflow:visible}
+#rotate{position:absolute;z-index:1;top:calc(-1 * var(--rotate-gap));left:50%;transform:translate(-50%,-100%);width:var(--rotate-size);height:var(--rotate-size);border-radius:50%;padding:0;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab}
+#actions{display:flex;flex-wrap:wrap;gap:6px}
+html.preview #hint{display:none}
+#screen{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#previewState{font-size:.875em}
+#dot{position:absolute;background:#fbc877;width:14px;height:14px;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
+input{font:inherit;width:9ch;padding:8px;border-radius:8px}
+#pressure{font-variant-numeric:tabular-nums}
+</style>
+<main class="pairing-screen">
+<section id="landing" aria-labelledby="pairing-title">
+<h1 id="pairing-title" class="visually-hidden">PenBridge</h1>
+<img id="pairing-logo" src="/penbridge-pairing-logo.png" alt="" width="266" height="176">
+<label id="pairing"><span class="visually-hidden">Kod z komputera</span>
+  <input id="code" type="text" inputmode="numeric" maxlength="7" autocomplete="off" spellcheck="false"
+    aria-describedby="status" placeholder="000 000">
+</label>
+<button id="toggle" type="button" aria-label="Połącz">›</button>
+</section>
+<header id="toolbar" hidden>
+  <div id="actions">
+    <button id="view" type="button" lang="en" hidden>PREVIEW</button>
+    <details id="menu">
+      <summary aria-label="Menu">•••</summary>
+      <div id="menu-items">
+        <button id="fullscreen" type="button" hidden>Pełny ekran</button>
+        <button id="leave" type="button">Rozłącz</button>
+      </div>
+    </details>
+  </div>
+  <img id="drawing-brand" src="/penbridge-logo.png" alt="PenBridge" width="133" height="81">
+</header>
+<p id="status" role="status">Wpisz kod wyświetlony na komputerze</p>
+<div id="stage" hidden><div id="pad" aria-label="Pole rysika"><canvas id="screen" hidden aria-label="Obraz monitora Windows"></canvas><button id="rotate" class="icon-button" type="button" aria-label="Obróć podgląd" hidden></button><span id="dot" hidden></span></div></div>
+<footer id="drawing-footer" hidden>
+  <div><p id="pressure" hidden>Nacisk: —</p><p id="previewState" role="status" hidden></p></div>
+  <button id="undo" class="icon-button" type="button" aria-label="Cofnij" disabled></button>
+</footer>
+<p id="hint" hidden>Rysuj Pencilem i patrz na główny monitor PC. Palec nie steruje kursorem.</p>
+</main>
+<script>
+'use strict';
+
+// Safari może dopuścić powiększenie mimo ograniczeń w ustawieniach viewportu.
+function preventPageZoom(event) {
+  if (event.cancelable) event.preventDefault();
+}
+
+function preventPinchZoom(event) {
+  if (event.touches.length > 1) preventPageZoom(event);
+}
+
+for (const name of ['gesturestart', 'gesturechange']) {
+  document.addEventListener(name, preventPageZoom, {passive:false});
+}
+for (const name of ['touchstart', 'touchmove']) {
+  document.addEventListener(name, preventPinchZoom, {passive:false});
+}
+const pad = document.getElementById('pad'), dot = document.getElementById('dot');
+const status = document.getElementById('status'), toggle = document.getElementById('toggle');
+const meter = document.getElementById('pressure');
+const landing = document.getElementById('landing');
+const toolbar = document.getElementById('toolbar');
+const drawingFooter = document.getElementById('drawing-footer');
+const hint = document.getElementById('hint');
+const leave = document.getElementById('leave');
+const menu = document.getElementById('menu');
+const pairing = document.getElementById('pairing'), code = document.getElementById('code');
+let key = '';
+const rotate = document.getElementById('rotate');
+const undo = document.getElementById('undo');
+const stage = document.getElementById('stage');
+let angle = 0, scale = 1, rotationDrag = null;
+const canPreview = '__PREVIEW__' === 'true';
+const view = document.getElementById('view'), screen = document.getElementById('screen');
+const previewState = document.getElementById('previewState');
+const PREVIEW_GRACE_MS = 1500;
+let previewRun = 0, viewing = false, frameAbort, lastFrameAt = null;
+const inkHeaders = () => ({'X-Pencil-Key':key,'X-Pencil-Client':client});
+if (canPreview) view.hidden = false;
+
+if (canPreview && document.documentElement) {
+  const root = document.documentElement;
+  const fullscreen = document.getElementById('fullscreen');
+  const currentFullscreen = () => document.fullscreenElement || document.webkitFullscreenElement;
+
+  if (fullscreen && !window.navigator?.standalone) {
+    fullscreen.hidden = false;
+    const updateFullscreenLabel = () => {
+      fullscreen.textContent = currentFullscreen() ? 'Zakończ pełny ekran' : 'Pełny ekran';
+    };
+    document.addEventListener('fullscreenchange', updateFullscreenLabel);
+    document.addEventListener('webkitfullscreenchange', updateFullscreenLabel);
+
+    fullscreen.onclick = async () => {
+      if (menu) menu.open = false;
+      try {
+        if (currentFullscreen()) {
+          const exit = document.exitFullscreen || document.webkitExitFullscreen;
+          await exit.call(document);
+        } else {
+          const enter = root.requestFullscreen || root.webkitRequestFullscreen;
+          if (!enter) throw new Error('Fullscreen API unavailable');
+          await enter.call(root);
+        }
+      } catch {
+        status.textContent = 'W Safari wybierz Udostępnij → Dodaj do ekranu początkowego i uruchom PenBridge z ikony.';
+      }
+    };
+  }
+}
+const client = Array.from(crypto.getRandomValues(new Uint8Array(12)), n => n.toString(16).padStart(2,'0')).join('');
+let reconnecting = false;
+let enabled = false, inFlight = false, id = null, queue = [], latest = null;
+let low = 1, high = 0, lastSample = null;
+const clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, n));
+
+function fitRotation() {
+  const width = pad.offsetWidth;
+  const height = pad.offsetHeight;
+  const cos = Math.abs(Math.cos(angle));
+  const sin = Math.abs(Math.sin(angle));
+  scale = Math.min(1, stage.clientWidth / (width * cos + height * sin),
+                      stage.clientHeight / (width * sin + height * cos));
+  pad.style.transform = 'rotate(' + angle + 'rad) scale(' + scale + ')';
+}
+
+function monitorPoint(clientX, clientY) {
+  const box = pad.getBoundingClientRect();
+  if (!angle) return [clamp((clientX - box.left) / box.width, 0, 1),
+                     clamp((clientY - box.top) / box.height, 0, 1)];
+  const dx = clientX - (box.left + box.width / 2);
+  const dy = clientY - (box.top + box.height / 2);
+  const cos = Math.cos(angle), sin = Math.sin(angle);
+  return [clamp(.5 + (dx * cos + dy * sin) / (pad.offsetWidth * scale), 0, 1),
+          clamp(.5 + (-dx * sin + dy * cos) / (pad.offsetHeight * scale), 0, 1)];
+}
+
+function pointerAngle(e) {
+  const box = pad.getBoundingClientRect();
+  return Math.atan2(e.clientY - box.top - box.height / 2, e.clientX - box.left - box.width / 2);
+}
+
+if (rotate) {
+  const DOUBLE_TAP_MS = 350;
+  const TAP_DISTANCE = 10;
+  let lastTap = null;
+  rotate.oncontextmenu = preventPageZoom;
+  rotate.onselectstart = preventPageZoom;
+  rotate.onpointerdown = e => {
+    e.stopPropagation?.();
+    if (!viewing || id !== null || rotationDrag) return;
+    preventPageZoom(e);
+    rotate.setPointerCapture(e.pointerId);
+    rotate.classList?.add('is-pressed');
+    gesture = null;
+    rotationDrag = {id:e.pointerId, start:pointerAngle(e), angle, x:e.clientX, y:e.clientY, moved:false};
+  };
+  rotate.onpointermove = e => {
+    if (rotationDrag?.id !== e.pointerId) return;
+    if (!rotationDrag.moved && Math.hypot(e.clientX - rotationDrag.x, e.clientY - rotationDrag.y) < TAP_DISTANCE) return;
+    rotationDrag.moved = true;
+    lastTap = null;
+    angle = rotationDrag.angle + pointerAngle(e) - rotationDrag.start;
+    fitRotation();
+  };
+  const endRotation = e => {
+    if (rotationDrag?.id === e.pointerId) {
+      rotationDrag = null;
+      rotate.classList?.remove('is-pressed');
+    }
+  };
+  rotate.onpointercancel = rotate.onlostpointercapture = endRotation;
+  rotate.onpointerup = e => {
+    if (rotationDrag?.id !== e.pointerId) return;
+    const tapped = !rotationDrag.moved
+      && Math.hypot(e.clientX - rotationDrag.x, e.clientY - rotationDrag.y) < TAP_DISTANCE;
+    endRotation(e);
+    if (!tapped) {
+      lastTap = null;
+      return;
+    }
+
+    if (lastTap !== null && e.timeStamp - lastTap <= DOUBLE_TAP_MS) {
+      lastTap = null;
+      angle = 0;
+      fitRotation();
+    } else {
+      lastTap = e.timeStamp;
+    }
+  };
+  rotate.onkeydown = e => {
+    if (!viewing || id !== null || !['ArrowLeft', 'ArrowRight', 'Home'].includes(e.key)) return;
+    e.preventDefault();
+    angle = e.key === 'Home' ? 0 : angle + (e.key === 'ArrowLeft' ? -1 : 1) * Math.PI / 36;
+    fitRotation();
+  };
+  if (typeof ResizeObserver !== 'undefined') {
+    const observer = new ResizeObserver(() => { if (viewing && angle) fitRotation(); });
+    observer.observe(stage);
+    window.addEventListener('pagehide', e => { if (!e.persisted) observer.disconnect(); });
+  }
+}
+
+if (undo) undo.onclick = () => {
+  if (!enabled || reconnecting || id !== null) return;
+  queue.push(['undo']);
+  void flush();
+};
+
+function showDrawing(connected) {
+  if (landing) {
+    landing.hidden = connected;
+    landing.parentElement?.classList.toggle('pairing-screen', !connected);
+    landing.parentElement?.classList.toggle('drawing-screen', connected);
+  }
+  for (const element of [toolbar, stage, drawingFooter, meter, hint]) {
+    if (element && landing) element.hidden = !connected;
+  }
+}
+
+if (leave) leave.onclick = () => {
+  menu.open = false;
+  disconnect();
+};
+
+function stopPreview() {
+  if (!viewing) return;
+  if (id !== null) finish({pointerId:id}, 'cancel');
+  previewRun++; viewing = false;
+  lastFrameAt = null;
+  angle = 0; scale = 1; rotationDrag = null;
+  pad.style.transform = '';
+  if (rotate) {
+    rotate.hidden = true;
+    rotate.classList?.remove('is-pressed');
+  }
+  frameAbort?.abort();
+  screen.hidden = true; screen.width = 1; screen.height = 1;
+  previewState.hidden = true;
+  view.textContent = 'PREVIEW';
+  document.documentElement.classList.remove('preview');
+}
+
+async function previewLoop(run) {
+  while (enabled && viewing && run === previewRun) {
+    const started = Date.now();
+    const ctrl = new AbortController();
+    frameAbort = ctrl;
+    const timeout = setTimeout(() => ctrl.abort(), 1300);
+    try {
+      const result = await fetch('/frame', {method:'POST', headers:inkHeaders(),
+                                            signal:ctrl.signal, cache:'no-store'});
+      if (!result.ok) throw new Error('HTTP ' + result.status);
+      const url = URL.createObjectURL(await result.blob());
+      try {
+        const image = new Image();
+        const loaded = new Promise((ok, fail) => { image.onload = ok; image.onerror = fail; });
+        image.src = url;
+        await loaded;
+        if (run !== previewRun) return;
+        if (screen.width !== image.naturalWidth) screen.width = image.naturalWidth;
+        if (screen.height !== image.naturalHeight) screen.height = image.naturalHeight;
+        screen.getContext('2d', {alpha:false}).drawImage(image, 0, 0);
+        lastFrameAt = Date.now();
+        screen.hidden = false; previewState.hidden = true;
+      } finally { URL.revokeObjectURL(url); }
+    } catch (e) {
+      if (run !== previewRun) return;
+      // Pojedynczy błąd klatki nie powinien przerywać kreski przy wciąż widocznym obrazie.
+      if (lastFrameAt === null || Date.now() - lastFrameAt >= PREVIEW_GRACE_MS) {
+        if (id !== null) finish({pointerId:id}, 'cancel');
+        screen.hidden = true;
+      }
+      previewState.hidden = false;
+      previewState.textContent = 'Czekam na obraz z Windowsa (' + e.message + '). Wyłącz obraz, aby wrócić do samego pióra.';
+      await new Promise(resolve => setTimeout(resolve, 320));
+    } finally { clearTimeout(timeout); }
+    await new Promise(resolve => setTimeout(resolve, Math.max(0, 42 - (Date.now() - started))));
+  }
+}
+
+if (canPreview) view.onclick = () => {
+  if (viewing) return stopPreview();
+  if (!enabled || reconnecting) { status.textContent = 'Najpierw wybierz Połącz.'; return; }
+  if (id !== null) finish({pointerId:id}, 'cancel');
+  viewing = true;
+  if (rotate) rotate.hidden = false;
+  view.textContent = 'BACK';
+  previewState.hidden = false; previewState.textContent = 'Czekam na pierwszą klatkę…';
+  document.documentElement.classList.add('preview');
+  void previewLoop(++previewRun);
+};
+
+async function flush() {
+  if (inFlight) return;
+  if (latest) { queue.push(latest); latest = null; }
+  if (!queue.length) return;
+  inFlight = true;
+  const batch = queue.splice(0, 40);
+  const requestKey = key;
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 1500);
+  try {
+    const result = await fetch('/ink', {
+      method: 'POST', headers: {'Content-Type':'application/json','X-Pencil-Key':requestKey,'X-Pencil-Client':client},
+      body: JSON.stringify(batch), signal: controller.signal, cache: 'no-store'
+    });
+    if (requestKey !== key) return;
+    if (result.status === 403) {
+      disconnect(false);
+      status.textContent = 'Sesja wygasła. Wpisz aktualny kod z PC.';
+      return;
+    }
+    if (!result.ok) throw new Error(await result.text() || 'HTTP ' + result.status);
+    if (enabled && !document.hidden && reconnecting) {
+      reconnecting = false;
+      showDrawing(true);
+      status.classList?.add('connection-ready');
+      status.textContent = 'CONNECTED';
+    }
+  } catch (e) {
+    if (requestKey !== key) return;
+    stopPreview();
+    id = null; queue = []; latest = null; dot.hidden = true;
+    status.classList?.remove('connection-ready');
+    if (enabled && key) {
+      reconnecting = true;
+      status.textContent = 'Przywracam połączenie…';
+    } else {
+      enabled = false;
+      reconnecting = false;
+      if (undo) undo.disabled = true;
+      showDrawing(false);
+      status.textContent = 'Rozłączono: ' + e.message;
+    }
+  } finally {
+    clearTimeout(timeout);
+    inFlight = false;
+    if (queue.length || latest) void flush();
+  }
+}
+
+function disconnect(notifyServer = true) {
+  const headers = inkHeaders();
+  const hadKey = Boolean(key);
+  key = '';
+  enabled = false; reconnecting = false; id = null; dot.hidden = true;
+  queue = []; latest = null; lastSample = null; gesture = null;
+  stopPreview();
+  showDrawing(false);
+  status.classList?.remove('connection-ready');
+  pairing.hidden = false;
+  if (undo) undo.disabled = true;
+  status.textContent = 'Wpisz aktualny kod z komputera.';
+
+  // Rozłączenie w serwerze zwalnia pióro i klucz razem, niezależnie od kolejki kresek.
+  if (notifyServer && hadKey) {
+    void fetch('/disconnect', {method:'POST', headers, keepalive:true, cache:'no-store'}).catch(() => {
+      // Gdy karta utraci sieć, serwer zwalnia pióro i wygasza klucz według własnych limitów.
+    });
+  }
+}
+const pairingDigits = value => value.replace(/[^0-9]/g, '').slice(0, 6);
+code.oninput = () => {
+  const offset = code.selectionStart;
+  const before = pairingDigits(code.value.slice(0, offset)).length;
+  const digits = pairingDigits(code.value);
+  const formatted = digits.length > 3 ? digits.slice(0, 3) + ' ' + digits.slice(3) : digits;
+  if (code.value !== formatted) {
+    code.value = formatted;
+    const caret = before + (before > 3 ? 1 : 0);
+    code.setSelectionRange?.(caret, caret);
+  }
+  code.removeAttribute?.('aria-invalid');
+};
+code.onkeydown = e => {
+  if (e.key === 'Enter' && !toggle.disabled) {
+    e.preventDefault();
+    void toggle.onclick();
+  }
+};
+toggle.onclick = async () => {
+  if (enabled) return disconnect();
+  if (!key) {
+    const digits = pairingDigits(code.value);
+    if (digits.length !== 6) {
+      code.setAttribute?.('aria-invalid', 'true');
+      status.textContent = 'Wpisz 6 cyfr z okna na PC.';
+      return;
+    }
+    toggle.disabled = true;
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 5000);
+    try {
+      const result = await fetch('/pair', {method:'POST', headers:{'X-Pencil-Key':digits,'X-Pencil-Client':client},
+        signal:controller.signal, cache:'no-store'});
+      if (!result.ok) {
+        if (result.status === 403) code.setAttribute?.('aria-invalid', 'true');
+        status.textContent = result.status === 429 ? 'Odczekaj minutę i spróbuj ponownie.' : 'Sprawdź kod na PC.';
+        return;
+      }
+      key = await result.text();
+      code.value = '';
+      code.blur();
+      pairing.hidden = true;
+      if (document.hidden) { disconnect(); return; }
+    } catch {
+      status.textContent = 'Brak połączenia. Sprawdź adres i aktualny kod na PC.';
+      return;
+    } finally {
+      clearTimeout(timeout);
+      toggle.disabled = false;
+    }
+  }
+  enabled = true;
+  reconnecting = true;
+  if (undo) undo.disabled = false;
+  status.textContent = 'Łączenie…';
+  low = 1; high = 0;
+  queue.push(['ping']); void flush();
+};
+
+function sample(e, phase) {
+  const [x, y] = monitorPoint(e.clientX, e.clientY);
+  const p = Number.isFinite(e.pressure) ? clamp(e.pressure, 0, 1) : 0;
+  dot.hidden = !['down','move'].includes(phase);
+  dot.style.left = (x*100) + '%'; dot.style.top = (y*100) + '%';
+  if (!dot.hidden) {
+    low = Math.min(low, p); high = Math.max(high, p);
+    meter.textContent = 'Nacisk: ' + p.toFixed(2) + ' • zakres od połączenia: ' + low.toFixed(2) + '–' + high.toFixed(2);
+  }
+  return [phase,x,y,p,e.tiltX || 0,e.tiltY || 0];
+}
+
+let gesture = null;
+
+function trackGesture(e) {
+  const fingers = Array.from(e.targetTouches).filter(touch => touch.touchType !== 'stylus');
+  if (!enabled || reconnecting || id !== null || (viewing && screen.hidden) || rotationDrag || fingers.length !== 2) {
+    gesture = null;
+    return;
+  }
+
+  if (e.cancelable) e.preventDefault();
+  const [a, b] = fingers;
+  const position = {
+    y: (a.clientY + b.clientY) / 2,
+    span: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY)
+  };
+  if (!gesture || e.type !== 'touchmove') {
+    gesture = {...position, kind:null};
+    return;
+  }
+  const scroll = (position.y - gesture.y) / 24;
+  const zoom = Math.log(position.span / gesture.span) / 0.12;
+  if (!Number.isFinite(zoom)) {
+    gesture = {...position, kind:null};
+    return;
+  }
+
+  const kind = gesture.kind || (Math.abs(zoom) > Math.abs(scroll) ? 'zoom' : 'scroll');
+  const amount = kind === 'zoom' ? zoom : scroll;
+  if (Math.abs(amount) < 1 || queue.length >= 8) return;
+  gesture = {...position, kind};
+  const [x, y] = monitorPoint((a.clientX + b.clientX) / 2, position.y);
+  queue.push([kind, Math.sign(amount), x, y]);
+  void flush();
+}
+
+for (const event of ['touchstart', 'touchmove']) {
+  pad.addEventListener(event, trackGesture, {passive:false});
+}
+pad.addEventListener('touchend', trackGesture, {passive:false});
+// Zachowaj natywne kliknięcie i fokus kontrolek, a poza nimi wyłącz reakcję Safari na stuknięcie.
+document.addEventListener('touchend', e => {
+  if (!e.target.closest?.('button, input, label, summary')) preventPageZoom(e);
+}, {passive:false});
+document.addEventListener('dblclick', preventPageZoom);
+pad.addEventListener('touchcancel', () => { gesture = null; });
+
+pad.onpointerdown = e => {
+  if (!enabled || reconnecting || e.pointerType !== 'pen' || rotationDrag || id !== null || (viewing && screen.hidden)) return;
+  e.preventDefault();
+  gesture = null;
+  pad.setPointerCapture(e.pointerId);
+  id = e.pointerId;
+  lastSample = sample(e, 'down');
+  queue.push(lastSample); void flush();
+};
+pad.onpointermove = e => {
+  if (!enabled || id === null || id !== e.pointerId) return;
+  e.preventDefault();
+  latest = lastSample = sample(e, 'move');
+  void flush();
+};
+function finish(e, phase) {
+  if (id === null || id !== e.pointerId) return;
+  if (latest) { queue.push(latest); latest = null; }
+  queue.push(phase === 'cancel' && lastSample ? ['cancel', ...lastSample.slice(1)] : sample(e, phase));
+  id = null; dot.hidden = true; void flush();
+}
+pad.onpointerup = e => finish(e,'up');
+pad.onpointercancel = e => finish(e,'cancel');
+pad.onlostpointercapture = e => finish(e,'cancel');
+pad.oncontextmenu = e => e.preventDefault();
+window.addEventListener('pagehide', () => disconnect());
+document.addEventListener('visibilitychange', () => { if (document.hidden && enabled) disconnect(); });
+setInterval(() => {
+  if (enabled && !inFlight && !queue.length && !latest) { queue.push(['ping']); void flush(); }
+}, 450);
+</script>
+</html>
