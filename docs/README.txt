@@ -48,7 +48,7 @@ otrzymuje kółko myszy lub Ctrl z kółkiem w miejscu odpowiadającym środkowi
 zależy od aplikacji. Gesty nie działają w trakcie kreski piórem.
 
 Jeśli obraz jest za wolny, porównaj mniejszy rozmiar w terminalu w folderze rozpakowanego ZIP-a:
-  .\runtime\python.exe -X utf8 bridge.py --preview --preview-width 960
+  .\runtime\python.exe -X utf8 src\bridge.py --preview --preview-width 960
 To polecenie uruchamia tryb konsolowy. Kończy go Ctrl+C.
 Domyślny dłuższy bok to 1280 pikseli; dla ostrzejszego tekstu spróbuj 1600.
 Jeśli zmienisz główny monitor lub jego rozdzielczość, uruchom program ponownie.

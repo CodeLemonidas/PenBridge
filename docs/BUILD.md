@@ -9,14 +9,16 @@ Katalog runtime należy przygotować z oficjalnego pakietu CPython 3.13.17
 Windows embeddable x86-64. Do runtime/packages włóż katalogi PIL oraz
 pillow-13.0.0.dist-info z pakietu Pillow 13.0.0 dla CPython 3.13 Windows x64.
 Zachowaj pliki licencyjne obu zależności. W runtime/python313._pth wpisz
-cztery wiersze: python313.zip, kropkę, packages oraz dwie kropki.
+pięć wierszy: python313.zip, kropkę, packages, dwie kropki oraz ../src.
 Zapisz po jednej pozycji w każdym wierszu. Nie włączaj importu site.
 
 ## Wydanie
 
 Uruchom w katalogu projektu:
 
-    .\runtime\python.exe -B -X utf8 build_release.py
+    .\runtime\python.exe -B -X utf8 tools\build_release.py
+
+Wariant --verify-only uruchamia weryfikację bez nadpisywania gotowych paczek.
 
 Skrypt kompiluje oba launchery, sprawdza ZIP i uruchamia testy z rozpakowanej
 kopii. Na końcu zapisuje ZIP, samodzielny EXE oraz SHA256SUMS.txt.
@@ -33,11 +35,8 @@ okna i usuń EXE. Dane robocze możesz usunąć osobno z powyższej lokalizacji.
 
 Dodaj tylko źródła, dokumentację, testy i sprawdzone zasoby:
 
-    .gitignore LICENSE THIRD-PARTY-NOTICES.md README.md README.txt BUILD.md AGENTS.md
-    docs/ai/
-    PenBridge.ps1 PenBridgeLauncher.cs START.cmd
-    bridge.py screen.py pad.html build_release.py
-    test_bridge.py test_preview.py test_pad.js test_preview.js
+    .gitignore LICENSE README.md AGENTS.md
+    src/ tests/ tools/ docs/
     desktop-assets/ web-assets/
 
 Sprawdź listę plików w indeksie przed commitem. Do GitHub Releases trafią

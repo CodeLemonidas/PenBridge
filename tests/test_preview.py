@@ -23,7 +23,7 @@ class PreviewTest(unittest.TestCase):
         with socket.socket() as sock:
             sock.bind(('127.0.0.1', 0))
             port = sock.getsockname()[1]
-        script = Path(__file__).with_name('bridge.py')
+        script = Path(__file__).resolve().parents[1] / 'src/bridge.py'
         with subprocess.Popen([sys.executable, str(script), '--dry-run', '--preview', '--port', str(port)],
                               stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, encoding='utf-8') as host:
             client = None

@@ -331,7 +331,7 @@ def serve(ip, port, sink, preview=None, desktop=False):
     }
     static_files = {}
     for route, (name, mime) in assets.items():
-        path = Path(__file__).parent / name
+        path = Path(__file__).resolve().parents[1] / name
         if path.is_file():
             static_files[route] = (path.read_bytes(), mime)
 

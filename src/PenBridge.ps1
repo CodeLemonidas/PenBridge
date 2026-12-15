@@ -2,7 +2,8 @@
 Add-Type -AssemblyName System.Drawing
 [Windows.Forms.Application]::EnableVisualStyles()
 
-$assets = Join-Path $PSScriptRoot 'desktop-assets'
+$projectRoot = Split-Path -Parent $PSScriptRoot
+$assets = Join-Path $projectRoot 'desktop-assets'
 $graphite = [Drawing.ColorTranslator]::FromHtml('#17181C')
 $cream = [Drawing.ColorTranslator]::FromHtml('#F3DFC1')
 $lilac = [Drawing.ColorTranslator]::FromHtml('#C9A6FF')
@@ -209,7 +210,7 @@ $revoke = $menu.Items.Add('Cofnij dostęp iPada')
 $revoke.Enabled = $false
 $form.ContextMenuStrip = $menu
 
-$python = Join-Path $PSScriptRoot 'runtime\python.exe'
+$python = Join-Path $projectRoot 'runtime\python.exe'
 $start = [Diagnostics.ProcessStartInfo]::new()
 $start.WorkingDirectory = $PSScriptRoot
 $start.FileName = $python

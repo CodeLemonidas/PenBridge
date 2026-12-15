@@ -2,11 +2,11 @@
 
 ## Architecture
 
-- bridge.py provides the local HTTP server, pairing, session management and Windows synthetic pen input.
-- pad.html provides the Safari pairing and drawing interface. Input and optional JPEG preview use separate requests.
-- screen.py provides optional primary-monitor capture.
-- PenBridge.ps1 provides the Windows UI. PenBridgeLauncher.cs starts it and supports the single-file distribution.
-- desktop-assets/ and web-assets/ contain runtime assets. Preserve their provenance in THIRD-PARTY-NOTICES.md.
+- src/bridge.py provides the local HTTP server, pairing, session management and Windows synthetic pen input.
+- src/pad.html provides the Safari pairing and drawing interface. Input and optional JPEG preview use separate requests.
+- src/screen.py provides optional primary-monitor capture.
+- src/PenBridge.ps1 provides the Windows UI. src/PenBridgeLauncher.cs starts it and supports the single-file distribution.
+- desktop-assets/ and web-assets/ contain runtime assets. Preserve their provenance in docs/THIRD-PARTY-NOTICES.md.
 
 ## Invariants
 
@@ -18,12 +18,12 @@
 
 ## Verification
 
-Run the following inside the project with the runtime prepared as described in BUILD.md:
+Run the following inside the project with the runtime prepared as described in docs/BUILD.md:
 
-    .\runtime\python.exe -B -X utf8 -m unittest test_bridge test_preview
-    node test_pad.js
-    node test_preview.js
+    .\runtime\python.exe -B -X utf8 -m unittest discover -s tests
+    node tests/test_pad.js
+    node tests/test_preview.js
 
-Use build_release.py to rebuild both Windows distributions and checksums. Distinguish automated tests, Windows GUI checks, and behavior still to verify on a physical iPad. A failed or skipped check does not establish compatibility.
+Use tools/build_release.py to rebuild both Windows distributions and checksums. Distinguish automated tests, Windows GUI checks, and behavior still to verify on a physical iPad. A failed or skipped check does not establish compatibility.
 
-Follow BUILD.md for the tracked paths and release checklist. Keep backups, attachments, cache, runtime dependencies and built executables out of Git. Publish to a remote or change repository visibility only when the user requests it.
+Follow docs/BUILD.md for the tracked paths and release checklist. Keep backups, attachments, cache, runtime dependencies and built executables out of Git. Publish to a remote or change repository visibility only when the user requests it.

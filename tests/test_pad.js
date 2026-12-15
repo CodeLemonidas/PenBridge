@@ -12,7 +12,7 @@ const {webcrypto} = require('node:crypto');
   elements.pad.addEventListener = (name, handler) => { touchHandlers[name] = handler; };
   const requests = [];
   const disconnected = [];
-  const page = readFileSync(join(__dirname, 'pad.html'), 'utf8');
+  const page = readFileSync(join(__dirname, '../src/pad.html'), 'utf8');
   const js = page.match(/<script>([\s\S]+)<\/script>/)[1];
   vm.runInNewContext(js, {
     document:{getElementById:k=>elements[k],addEventListener(){}},

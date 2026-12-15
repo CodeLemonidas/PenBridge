@@ -12,7 +12,7 @@ Potrzebujesz Windows 10 1809 lub nowszego, albo Windows 11 x64, oraz zgodnego iP
 2. Otwórz w Safari adres z okna PenBridge i wpisz sześciocyfrowy kod.
 3. Zacznij rysować w aplikacji Windows lub wybierz **PREVIEW**, aby zobaczyć główny monitor na iPadzie.
 
-PenBridge używa systemowego wejścia pióra Windows. Reakcja na gesty powiększania i przewijania zależy od aplikacji. Szczegóły znajdziesz w [instrukcji obsługi](README.txt).
+PenBridge używa systemowego wejścia pióra Windows. Reakcja na gesty powiększania i przewijania zależy od aplikacji. Szczegóły znajdziesz w [instrukcji obsługi](docs/README.txt).
 
 ## Sieć i wydanie
 
@@ -20,8 +20,8 @@ PenBridge używa systemowego wejścia pióra Windows. Reakcja na gesty powiększ
 
 ## Kod i licencja
 
-- [Budowanie i testy](BUILD.md)
+- [Budowanie i testy](docs/BUILD.md)
 - [Licencja MIT](LICENSE)
-- [Licencje i pochodzenie zasobów](THIRD-PARTY-NOTICES.md)
+- [Licencje i pochodzenie zasobów](docs/THIRD-PARTY-NOTICES.md)
 
 PenBridge jest niezależnym projektem i nie jest powiązany z Apple. Apple Pencil, iPad i Safari są znakami towarowymi Apple Inc.

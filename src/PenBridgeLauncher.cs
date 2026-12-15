@@ -26,7 +26,7 @@ namespace PenBridge.Desktop
         private const string EmbeddedPackage = "PenBridge.payload.zip";
         private const string LauncherArguments = "-NoProfile -STA -WindowStyle Hidden -ExecutionPolicy Bypass -File ";
         private const string PowerShellPath = @"WindowsPowerShell\v1.0\powershell.exe";
-        private const string ScriptName = "PenBridge.ps1";
+        private const string ScriptPath = @"src\PenBridge.ps1";
 
         [STAThread]
         private static int Main()
@@ -34,7 +34,7 @@ namespace PenBridge.Desktop
             try
             {
                 string applicationPath = ResolveApplicationPath();
-                string scriptPath = Path.Combine(applicationPath, ScriptName);
+                string scriptPath = Path.Combine(applicationPath, ScriptPath);
 
                 if (!File.Exists(scriptPath))
                 {

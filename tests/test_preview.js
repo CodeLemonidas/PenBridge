@@ -15,7 +15,7 @@ const {webcrypto} = require('node:crypto');
   const disconnected = [];
   let drawn = 0, revoked = 0; const frames = [], requests = [];
   elements.screen.getContext = () => ({drawImage(){drawn++}});
-  const page = readFileSync(__dirname + '/pad.html','utf8').replace('__PREVIEW__','true');
+  const page = readFileSync(__dirname + '/../src/pad.html','utf8').replace('__PREVIEW__','true');
   const listeners = {};
   const root = {classList:{add(){},remove(){}}, requestFullscreen() {
     doc.fullscreenElement = root;

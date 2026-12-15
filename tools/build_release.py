@@ -1,16 +1,18 @@
 """Budowanie samodzielnego PenBridge i paczki ZIP dla Windows x64."""
+import argparse
 import hashlib
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import tempfile
 from zipfile import ZIP_DEFLATED, ZipFile
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 RELEASE = 'PenBridge-1.0'
 DIRECTORIES = ('runtime', 'desktop-assets', 'web-assets')
-ROOT_FILES = ('LICENSE', 'THIRD-PARTY-NOTICES.md', 'BUILD.md', 'README.txt', 'PenBridge.ps1', 'bridge.py', 'screen.py',
-              'pad.html')
+ROOT_FILES = ('LICENSE', 'docs/THIRD-PARTY-NOTICES.md', 'docs/BUILD.md', 'docs/README.txt',
+              'src/PenBridge.ps1', 'src/bridge.py', 'src/screen.py', 'src/pad.html')
 TESTS = ('test_bridge.py', 'test_preview.py', 'test_pad.js', 'test_preview.js')
 
 
@@ -30,12 +32,13 @@ def write_archive(path, files, prefix='', launcher=None):
             archive.write(launcher, prefix + 'PenBridge.exe')
 
 
-def build():
+def build(verify_only=False):
     if not (ROOT / 'runtime/python.exe').is_file():
-        raise SystemExit('Missing bundled Python. See BUILD.md.')
+        raise SystemExit('Missing bundled Python. See docs/BUILD.md.')
 
     destination = ROOT / 'wydanie-1.0'
-    destination.mkdir(exist_ok=True)
+    if not verify_only:
+        destination.mkdir(exist_ok=True)
     windows = Path(os.environ['SystemRoot'])
     compiler = windows / 'Microsoft.NET/Framework64/v4.0.30319/csc.exe'
     command = [str(compiler), '/nologo', '/target:winexe', '/platform:x64', '/optimize+', '/warnaserror+',
@@ -48,8 +51,8 @@ def build():
         payload, launcher, exe = (work / name for name in ('payload.zip', 'PenBridge.exe', 'single.exe'))
         write_archive(payload, files)
         subprocess.run(command + ['/out:' + str(exe), f'/resource:{payload},PenBridge.payload.zip',
-                                  'PenBridgeLauncher.cs'], cwd=ROOT, check=True)
-        subprocess.run(command + ['/out:' + str(launcher), 'PenBridgeLauncher.cs'], cwd=ROOT, check=True)
+                                  str(ROOT / 'src' / 'PenBridgeLauncher.cs')], cwd=ROOT, check=True)
+        subprocess.run(command + ['/out:' + str(launcher), str(ROOT / 'src' / 'PenBridgeLauncher.cs')], cwd=ROOT, check=True)
         archive = work / archive_name
         write_archive(archive, files, prefix=f'{RELEASE}/', launcher=launcher)
 
@@ -58,15 +61,19 @@ def build():
                 raise RuntimeError('Release archive failed CRC verification.')
             distribution.extractall(work / 'verify')
 
-        import shutil
         verification = work / 'verify' / RELEASE
+        (verification / 'tests').mkdir()
         for test in TESTS:
-            shutil.copyfile(ROOT / test, verification / test)
+            shutil.copyfile(ROOT / 'tests' / test, verification / 'tests' / test)
         python = verification / 'runtime/python.exe'
-        subprocess.run([str(python), '-B', '-X', 'utf8', '-m', 'unittest', 'test_bridge', 'test_preview'],
+        subprocess.run([str(python), '-B', '-X', 'utf8', '-m', 'unittest', 'discover', '-s', 'tests'],
                        cwd=verification, check=True)
         for test in TESTS[2:]:
-            subprocess.run(['node.exe', test], cwd=verification, check=True)
+            subprocess.run(['node.exe', f'tests/{test}'], cwd=verification, check=True)
+
+        if verify_only:
+            print('Verification complete. Existing release artifacts were left untouched.')
+            return
 
         exe.replace(destination / 'PenBridge.exe')
         launcher.replace(ROOT / 'PenBridge.exe')
@@ -80,4 +87,6 @@ def build():
 
 
 if __name__ == '__main__':
-    build()
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--verify-only', action='store_true', help='Build and test without replacing artifacts.')
+    build(verify_only=parser.parse_args().verify_only)
